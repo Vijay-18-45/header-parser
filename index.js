@@ -1,3 +1,4 @@
+
 // index.js
 // where your node app starts
 
@@ -22,6 +23,27 @@ app.get('/', function (req, res) {
 // your first API endpoint...
 app.get('/api/hello', function (req, res) {
   res.json({ greeting: 'hello API' });
+});
+
+// 🔹 MAIN PROJECT ENDPOINT: /api/whoami
+app.get('/api/whoami', function (req, res) {
+  // IP address: try x-forwarded-for (for proxies) first, then fall back
+  const ipaddress =
+    (req.headers['x-forwarded-for'] && req.headers['x-forwarded-for'].split(',')[0]) ||
+    req.socket.remoteAddress ||
+    req.ip;
+
+  // Preferred language from Accept-Language header
+  const language = req.headers['accept-language'];
+
+  // Software / user agent from User-Agent header
+  const software = req.headers['user-agent'];
+
+  res.json({
+    ipaddress,
+    language,
+    software
+  });
 });
 
 // listen for requests :)
